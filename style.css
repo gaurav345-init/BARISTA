@@ -3,6 +3,7 @@
 }
 body{
     margin: 0;
+    position: relative;
 }
 section {
     min-height: 100vh;
@@ -24,7 +25,64 @@ section {
     min-height: 100vh;
     width: 100%;
     background-color: #160D09;
+    z-index: 2;
+    --mouse-x:-50%;
+    --mouse-y:-50%;
+    mask-image: radial-gradient(
+        ellipse 250px 180px at var(--mouse-x) var(--mouse-y),
+        transparent 0,
+        transparent 80px,
+        black 81px
+
+    ),radial-gradient(
+            ellipse 200px 240px at calc(var(--mouse-x) - 60px) calc(var(--mouse-y) + 40px),
+            transparent 0,
+            transparent 80px,
+            black 81px
+    ),radial-gradient(
+            ellipse 300px 200px at calc(var(--mouse-x) + 60px) calc(var(--mouse-y) - 40px),
+            transparent 0,
+            transparent 80px,
+            black 81px
+    );
+    mask-composite: subtract;
 }
+
+.secret {
+    position: absolute;
+    top: 0;
+    left: 0;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 7vw;
+    box-sizing: border-box;
+    background-color: #F3E9DC;
+    color: #160D09;
+    z-index: 1;
+}
+
+.secret h2 {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    font-size: clamp(4rem, 9vw, 9rem);
+    line-height: 0.8;
+    color: #160D09;
+}
+.secret h2:nth-child(1){
+   align-self: center;
+   margin-left: 0;
+
+}
+.secret h2:nth-child(2) {
+    margin-left: 12vw;
+}
+
+
+
 .playfair-display{
   font-family: "Playfair Display", serif;
   font-optical-sizing: auto;
