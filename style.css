@@ -1,0 +1,44 @@
+ * {
+    box-sizing: border-box;
+}
+body{
+    margin: 0;
+}
+        section {
+    min-height: 100vh;
+}
+
+
+.hero {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    width: 100%;
+    background-color: #160D09;
+}
+.playfair-display{
+  font-family: "Playfair Display", serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.cormorant-garamond {
+  font-family: "Cormorant Garamond", serif;
+  font-optical-sizing: auto;
+  font-weight: 650;
+  font-style: normal;
+}
+
+
+.allura-regular {
+  font-family: "Allura", cursive;
+  font-weight: 750;
+  font-style: normal;
+  padding-top: 3.8px;
+  margin-left: -5px;
+  font-size: 75px;
+
+}
