@@ -192,6 +192,7 @@ section {
 .page-three {
     position: relative;
     min-height: 100vh;
+    z-index: 1;
     width: 100%;
     display: flex;
     flex-direction: column;
@@ -244,7 +245,20 @@ section {
     left: 0;
     width: 100%;
 }
+.process {
+    position: relative;
+    min-height: 200vh; 
+    z-index: 2;
 
+}
+
+.green-bean {
+    position: absolute;
+    width: 200px;
+    height: 130px;
+    top: 0;
+    left: 65%;
+}
 
 .playfair-display{
   font-family: "Playfair Display", serif;
@@ -270,3 +284,8 @@ section {
   font-size: 160px;
 
 }
+
+/*html.scroll-locked,
+body.scroll-locked {
+    overflow: hidden;
+}*/
