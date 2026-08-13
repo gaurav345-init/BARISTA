@@ -26,32 +26,76 @@ section {
     width: 100%;
     background-color: #160D09;
     z-index: 2;
-    --mouse-x:-50%;
-    --mouse-y:-50%;
-    mask-image: radial-gradient(
-        ellipse 250px 180px at var(--mouse-x) var(--mouse-y),
-        transparent 0,
-        transparent 80px,
-        black 81px
-
-    ),radial-gradient(
+    --mouse-x:-30%;
+    --mouse-y:-30%;
+    mask-image: none;
+}
+.hero.mouse-active {
+    mask-image:
+        radial-gradient(
+            ellipse 250px 180px at var(--mouse-x) var(--mouse-y),
+            transparent 0,
+            transparent 80px,
+            black 81px
+        ),
+        radial-gradient(
             ellipse 200px 240px at calc(var(--mouse-x) - 60px) calc(var(--mouse-y) + 40px),
             transparent 0,
             transparent 80px,
             black 81px
-    ),radial-gradient(
+        ),
+        radial-gradient(
             ellipse 300px 200px at calc(var(--mouse-x) + 60px) calc(var(--mouse-y) - 40px),
             transparent 0,
             transparent 80px,
             black 81px
-    );
+        );
+
     mask-composite: subtract;
+}
+
+.reveal {
+    visibility: hidden;
+    position: fixed;
+    inset: 0;
+
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 0 7vw;
+    box-sizing: border-box;
+
+    background: #F3E9DC;
+    --mouse-x : 0%;
+    --mouse-y: 0%;
+
+    z-index: 3;
+    pointer-events: none;
+
+    clip-path: circle(
+        0% at var(--mouse-x) var(--mouse-y)
+    );
+
+    transition: clip-path 1s cubic-bezier(.77, 0, .18, 1);
+}
+
+.reveal.active {
+    visibility: visible;
+    clip-path: circle(
+        150vmax at var(--mouse-x) var(--mouse-y)
+    );
 }
 
 .secret {
     position: absolute;
     top: 0;
     left: 0;
+    inset: 0;
+
     min-height: 100vh;
     width: 100%;
     display: flex;
@@ -62,7 +106,27 @@ section {
     background-color: #F3E9DC;
     color: #160D09;
     z-index: 1;
+
 }
+
+
+.reveal h2 {
+    margin: 0;
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 600;
+    font-size: clamp(4rem, 9vw, 9rem);
+    line-height: 0.8;
+    color: #160D09;
+}
+.reveal h2:nth-child(1){
+   align-self: center;
+   margin-left: 0;
+
+}
+.reveal h2:nth-child(2) {
+    margin-left: 12vw;
+}
+
 
 .secret h2 {
     margin: 0;
