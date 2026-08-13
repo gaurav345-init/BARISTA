@@ -1,4 +1,4 @@
- * {
+* {
     box-sizing: border-box;
 }
 body{
@@ -14,6 +14,14 @@ section {
   font-optical-sizing: auto;
   font-weight:600;
   font-style: normal;
+}
+
+.intro-stage {
+    display: none;
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+
 }
 
 .hero {
@@ -152,6 +160,89 @@ section {
 .secret h2:nth-of-type(3) {
     align-self: center;
     margin-left: 0;
+}
+
+
+.page-two {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 0 7vw;
+    box-sizing: border-box;
+    background-color: #D8C3A5;
+    color: #160D09;
+}
+
+.page-two h2,.page-three h2,.page-four h2,.page-five h2 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 650;
+}
+
+.page-two p ,.page-three p,.page-four p,.page-five p {
+    transform: translateY(2vh);
+    max-width: 50ch;
+    opacity: 0.8;
+}
+.page-three {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: right;
+    gap: 1rem;
+    padding: 0 7vw;
+    box-sizing: border-box;
+    background-color: #A65F3F;
+    color: #160D09;
+}
+.page-four {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    gap: 1rem;
+    padding: 0 7vw;
+    box-sizing: border-box;
+    background-color: #5A3825;
+    color: #F3E9DC;
+}
+
+.page-five {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    text-align: right;
+    gap: 1rem;
+    padding: 0 7vw;
+    box-sizing: border-box;
+    background-color: #21130F;
+    color: #F3E9DC;
+}
+.page-two .top,
+.page-three .top,
+.page-four .top,
+.page-five .top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
 }
 
 
