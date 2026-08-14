@@ -4,6 +4,7 @@
 body{
     margin: 0;
     position: relative;
+    overflow-x: hidden;
 }
 section {
     min-height: 100vh;
@@ -17,8 +18,10 @@ section {
 }
 
 .intro-stage {
-    display: none;
-    position: relative;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
     height: 100vh;
     overflow: hidden;
 
@@ -98,12 +101,12 @@ section {
     );
 }
 
+
 .secret {
     position: absolute;
     top: 0;
     left: 0;
     inset: 0;
-
     min-height: 100vh;
     width: 100%;
     display: flex;
@@ -114,7 +117,6 @@ section {
     background-color: #F3E9DC;
     color: #160D09;
     z-index: 1;
-
 }
 
 
@@ -163,8 +165,9 @@ section {
 }
 
 
-.page-two {
-    position: relative;
+.scroll-page {
+    position: fixed;
+    inset: 0;
     min-height: 100vh;
     width: 100%;
     display: flex;
@@ -174,9 +177,10 @@ section {
     gap: 1rem;
     padding: 0 7vw;
     box-sizing: border-box;
-    background-color: #D8C3A5;
-    color: #160D09;
+    will-change: transform;
 }
+
+.page-two { background-color: #D8C3A5; color: #160D09; z-index: 3; }
 
 .page-two h2,.page-three h2,.page-four h2,.page-five h2 {
     margin: 0;
@@ -190,13 +194,7 @@ section {
     opacity: 0.8;
 }
 .page-three {
-    position: relative;
-    min-height: 100vh;
     z-index: 1;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: flex-end;
     text-align: right;
     gap: 1rem;
@@ -206,12 +204,6 @@ section {
     color: #160D09;
 }
 .page-four {
-    position: relative;
-    min-height: 100vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: flex-start;
     text-align: left;
     gap: 1rem;
@@ -219,15 +211,10 @@ section {
     box-sizing: border-box;
     background-color: #5A3825;
     color: #F3E9DC;
+    z-index: 5;
 }
 
 .page-five {
-    position: relative;
-    min-height: 100vh;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: flex-end;
     text-align: right;
     gap: 1rem;
@@ -235,6 +222,7 @@ section {
     box-sizing: border-box;
     background-color: #21130F;
     color: #F3E9DC;
+    z-index: 4;
 }
 .page-two .top,
 .page-three .top,
@@ -245,20 +233,8 @@ section {
     left: 0;
     width: 100%;
 }
-.process {
-    position: relative;
-    min-height: 200vh; 
-    z-index: 2;
 
-}
 
-.green-bean {
-    position: absolute;
-    width: 200px;
-    height: 130px;
-    top: 0;
-    left: 65%;
-}
 
 .playfair-display{
   font-family: "Playfair Display", serif;
@@ -285,7 +261,11 @@ section {
 
 }
 
-/*html.scroll-locked,
+html.scroll-locked,
 body.scroll-locked {
     overflow: hidden;
-}*/
+}
+
+.scroll-spacer {
+    height: 500vh;
+}

@@ -27,69 +27,65 @@ card.addEventListener("mousemove", (event) => {
 
 });
 
+
+
 card.addEventListener("click", (event) => {
+
     reveal.style.setProperty("--mouse-x", `${event.clientX}px`);
     reveal.style.setProperty("--mouse-y", `${event.clientY}px`);
 
     reveal.classList.add("active");
 
     reveal.addEventListener("transitionend", () => {
-    document.documentElement.classList.remove("scroll-locked");
-    document.body.classList.remove("scroll-locked");
-}, { once: true });
 
+        reveal.classList.remove("active");
+        reveal.style.visibility = "hidden";
+        card.style.visibility = "hidden";
+        card.style.pointerEvents = "none";
+        secretcard.style.visibility = "visible";
+        document.documentElement.classList.remove("scroll-locked");
+        document.body.classList.remove("scroll-locked");
+
+    }, { once: true });
 });
 
-const section = document.querySelector(".process");
-const bean = document.querySelector(".green-bean");
+function clamp(value, min, max) {
+    return Math.max(min, Math.min(max, value));
+}
+const pageTwo = document.querySelector(".page-two");
+const pageThree = document.querySelector(".page-three");
+const pageFour = document.querySelector(".page-four");
+const pageFive = document.querySelector(".page-five");
 
-function getProcessProgress() {
-    const rect = section.getBoundingClientRect();
+function updatePageStack() {
+    const viewport = window.innerHeight;
+    const position = window.scrollY / viewport;
 
-    const scrollDistance =
-        section.offsetHeight - window.innerHeight;
+    const pageTwoIn = clamp(position, 0, 1);
+    const pageTwoOut = clamp(position - 1, 0, 1);
+    const pageFourIn = clamp(position - 2, 0, 1);
+    const pageFourOut = clamp(position - 3, 0, 1);
 
-    const rawProgress =
-        -rect.top / scrollDistance;
+    pageTwo.style.transform = pageTwoOut > 0
+        ? `translateY(${-pageTwoOut * 100}%)`
+        : `translateY(${(1 - pageTwoIn) * 100}%)`;
 
-    return Math.max(0, Math.min(1, rawProgress));
+    pageFour.style.transform = pageFourOut > 0
+        ? `translateY(${-pageFourOut * 100}%)`
+        : `translateY(${(1 - pageFourIn) * 100}%)`;
+
+    pageThree.style.visibility = position >= 1 ? "visible" : "hidden";
+    pageFive.style.visibility = position >= 3 ? "visible" : "hidden";
 }
 
-function updateBean() {
-
-    const progress = getProcessProgress();
-    console.log(progress);
-
-    const amplitude = 180;
-    const cycles = 1.5;
-
-    const x =
-        Math.sin(progress * Math.PI * 2 * cycles)
-        * amplitude;
-    
-    const y =
-    progress *
-    (
-        window.innerHeight*1.9
-    );
+window.addEventListener("scroll", updatePageStack, { passive: true });
+window.addEventListener("resize", updatePageStack);
+updatePageStack();
 
 
 
-    const rotation =
-        progress * 360;
 
-    bean.style.transform =
-        `translate(
-            calc(-50% + ${x}px),
-            ${y}px
-        )
-        rotate(${rotation}deg)`;
-}
 
-window.addEventListener("scroll", updateBean);
-window.addEventListener("resize", updateBean);
-
-updateBean();
 
 
 
