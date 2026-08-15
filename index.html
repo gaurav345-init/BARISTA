@@ -79,9 +79,13 @@
 </head>
 <body>
     <div class="music">
-        <button class="musicbtn"><img src="music.png" class="btn-img"></button>
+        <button class="musicbtn"><img src="muted.png" class="btn-img" id="musicIcon"></button>
     </div>
     <div class="music" style="display: none;">
+        <audio loop id="bgMusic">
+            <source src="music.mp3" type="audio/mpeg">
+        </audio>
+    </div>
 
     </div>
     <div class="intro-stage">

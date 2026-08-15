@@ -6,6 +6,23 @@ window.addEventListener("load", () => {
     document.documentElement.classList.add("scroll-locked");
     document.body.classList.add("scroll-locked");
 });
+const musicIcon = document.querySelector("#musicIcon");
+const musicBtn = document.querySelector(".musicbtn");
+const music = document.querySelector("#bgMusic");
+
+music.volume = 0.8;
+
+musicBtn.addEventListener("click", () => {
+    if (music.paused) {
+        music.play();
+        musicIcon.src = "music.png";
+
+    } else {
+        music.pause();
+        musicIcon.src = "muted.png";
+
+    }
+});
 
 const card = document.querySelector('.hero');
 const secretcard = document.querySelector('.secret');
