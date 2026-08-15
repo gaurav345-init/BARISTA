@@ -9,7 +9,7 @@ window.addEventListener("load", () => {
 const musicIcon = document.querySelector("#musicIcon");
 const musicBtn = document.querySelector(".musicbtn");
 const music = document.querySelector("#bgMusic");
-
+const musicControl = musicBtn.closest(".music");
 music.volume = 0.8;
 
 musicBtn.addEventListener("click", () => {
@@ -96,17 +96,31 @@ const pageThree = document.querySelector(".page-three");
 const pageFour = document.querySelector(".page-four");
 const pageFive = document.querySelector(".page-five");
 const quiz = document.querySelector(".quiz");
+const footer = document.querySelector(".footer");
 
 function updatePageStack() {
     const viewport = window.innerHeight;
-    const position = window.scrollY / viewport;
-
+    const scrollPace = 1.25; // larger = slower transitions
+    const position = window.scrollY / (viewport * scrollPace);
     const pageTwoIn = clamp(position, 0, 1);
     const pageTwoOut = clamp(position - 1, 0, 1);
     const pageFourIn = clamp(position - 2, 0, 1);
     const pageFourOut = clamp(position - 3, 0, 1);
     const quizIn = clamp(position-4,0,1);
-    const quizOut = clamp(position - 5, 0, 1);
+    const footerHeight = footer.offsetHeight;
+    const footerStart =
+       (footer.offsetTop - viewport) / (viewport * scrollPace);
+    const footerProgress = clamp(
+       (position - footerStart) /
+       (footerHeight / (viewport * scrollPace)),
+       0,
+       1
+       );
+
+    const quizOffset =
+       (1 - quizIn) * viewport - footerProgress * footerHeight;
+
+    quiz.style.transform = `translateY(${quizOffset}px)`;
 
     pageTwo.style.transform = pageTwoOut > 0
         ? `translateY(${-pageTwoOut * 100}%)`
@@ -116,14 +130,13 @@ function updatePageStack() {
         ? `translateY(${-pageFourOut * 100}%)`
         : `translateY(${(1 - pageFourIn) * 100}%)`;
 
-    quiz.style.transform = quizOut > 0
-    ? `translateY(${-quizOut * 100}%)`
-    : `translateY(${(1 - quizIn) * 100}%)`;
-    
+
     
     pageThree.style.visibility = position >= 1 ? "visible" : "hidden";
     pageFive.style.visibility = position >= 3 ? "visible" : "hidden";
+    const footerIsVisible = footer.getBoundingClientRect().top < viewport;
 
+    musicControl.classList.toggle("music-hidden", footerIsVisible);
 }
 
 window.addEventListener("scroll", updatePageStack, { passive: true });
