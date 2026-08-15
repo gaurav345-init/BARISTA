@@ -76,6 +76,7 @@ function updatePageStack() {
 
     pageThree.style.visibility = position >= 1 ? "visible" : "hidden";
     pageFive.style.visibility = position >= 3 ? "visible" : "hidden";
+
 }
 
 window.addEventListener("scroll", updatePageStack, { passive: true });
