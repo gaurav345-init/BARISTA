@@ -43,6 +43,28 @@ card.addEventListener("mousemove", (event) => {
     card.classList.add("mouse-active");
 
 });
+const menus = document.querySelectorAll('.options');
+const barbtn = document.querySelector('.barbtn');
+
+for (const menu of menus) {
+    menu.addEventListener("click", () => {
+        if (menu.classList.contains("selected")) {
+            menu.classList.remove("selected");
+            menu.style.border = "none";
+            barbtn.classList.add("invisible");
+            return;
+        }
+        for (const otherMenu of menus) {
+            otherMenu.classList.remove("selected");
+            otherMenu.style.border = "1.5px solid transparent";
+        }
+        menu.classList.add("selected");
+        menu.style.border = "1.5px solid white";
+        menu.style.borderRadius = "2rem";
+        barbtn.classList.remove("invisible");
+    });
+}
+
 
 
 
@@ -73,6 +95,7 @@ const pageTwo = document.querySelector(".page-two");
 const pageThree = document.querySelector(".page-three");
 const pageFour = document.querySelector(".page-four");
 const pageFive = document.querySelector(".page-five");
+const quiz = document.querySelector(".quiz");
 
 function updatePageStack() {
     const viewport = window.innerHeight;
@@ -82,6 +105,8 @@ function updatePageStack() {
     const pageTwoOut = clamp(position - 1, 0, 1);
     const pageFourIn = clamp(position - 2, 0, 1);
     const pageFourOut = clamp(position - 3, 0, 1);
+    const quizIn = clamp(position-4,0,1);
+    const quizOut = clamp(position - 5, 0, 1);
 
     pageTwo.style.transform = pageTwoOut > 0
         ? `translateY(${-pageTwoOut * 100}%)`
@@ -91,6 +116,11 @@ function updatePageStack() {
         ? `translateY(${-pageFourOut * 100}%)`
         : `translateY(${(1 - pageFourIn) * 100}%)`;
 
+    quiz.style.transform = quizOut > 0
+    ? `translateY(${-quizOut * 100}%)`
+    : `translateY(${(1 - quizIn) * 100}%)`;
+    
+    
     pageThree.style.visibility = position >= 1 ? "visible" : "hidden";
     pageFive.style.visibility = position >= 3 ? "visible" : "hidden";
 
