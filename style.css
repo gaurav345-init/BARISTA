@@ -269,3 +269,20 @@ body.scroll-locked {
 .scroll-spacer {
     height: 500vh;
 }
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #160D09;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #F3E9DC;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #F3E9DC;
+}

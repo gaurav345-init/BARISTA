@@ -45,6 +45,25 @@
             padding-right: 40px;
             margin-top: 10px;
         }
+        .music{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            bottom: 15px;
+            right: 20px;
+            z-index: 10;
+            max-width: 100px;
+            max-height: 50px;
+        }
+        .musicbtn{
+            background: transparent;
+            border-radius: 50%;            
+        }
+        .musicbtn:hover{
+            background: red;
+            transition: background .7s ease-in;
+        }
 
 
 
@@ -53,6 +72,9 @@
 
 </head>
 <body>
+    <div class="music">
+        <button class="musicbtn" style="color: blue;">music</button>
+    </div>
     <div class="intro-stage">
         <section class="hero">
             <div class="top">
