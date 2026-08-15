@@ -42,27 +42,16 @@ section {
     mask-image: none;
 }
 .hero.mouse-active {
+    -webkit-mask-image:
+        radial-gradient(ellipse 180px 125px at var(--mouse-x) var(--mouse-y), transparent 0, transparent 55px, black 56px),
+        radial-gradient(ellipse 145px 180px at calc(var(--mouse-x) - 48px) calc(var(--mouse-y) + 30px), transparent 0, transparent 55px, black 56px),
+        radial-gradient(ellipse 220px 145px at calc(var(--mouse-x) + 48px) calc(var(--mouse-y) - 30px), transparent 0, transparent 55px, black 56px);
     mask-image:
-        radial-gradient(
-            ellipse 250px 180px at var(--mouse-x) var(--mouse-y),
-            transparent 0,
-            transparent 80px,
-            black 81px
-        ),
-        radial-gradient(
-            ellipse 200px 240px at calc(var(--mouse-x) - 60px) calc(var(--mouse-y) + 40px),
-            transparent 0,
-            transparent 80px,
-            black 81px
-        ),
-        radial-gradient(
-            ellipse 300px 200px at calc(var(--mouse-x) + 60px) calc(var(--mouse-y) - 40px),
-            transparent 0,
-            transparent 80px,
-            black 81px
-        );
-
-    mask-composite: subtract;
+        radial-gradient(ellipse 180px 125px at var(--mouse-x) var(--mouse-y), transparent 0, transparent 55px, black 56px),
+        radial-gradient(ellipse 145px 180px at calc(var(--mouse-x) - 48px) calc(var(--mouse-y) + 30px), transparent 0, transparent 55px, black 56px),
+        radial-gradient(ellipse 220px 145px at calc(var(--mouse-x) + 48px) calc(var(--mouse-y) - 30px), transparent 0, transparent 55px, black 56px);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
 }
 
 .reveal {
@@ -377,7 +366,8 @@ body.scroll-locked {
 }
 .footer {
     box-sizing: border-box;
-    position: relative;
+    position: absolute;
+    inset: 0;
     z-index: 8;
     height: 40vh;
     width: 100%;
@@ -387,6 +377,42 @@ body.scroll-locked {
     justify-content: center;
     background: #101010;
     color: #F3E9DC;
+}
+
+.footer-stack {
+    position: relative;
+    z-index: 8;
+    height: 40vh;
+    width: 100%;
+}
+
+.footer.back {
+    z-index: 1;
+}
+
+.footer.back .linkedin .icon {
+    filter: invert(1);
+}
+
+.footer.front {
+    z-index: 2;
+    --mouse-x: 50%;
+    --mouse-y: 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+.footer.front.mouse-active {
+    -webkit-mask-image:
+        radial-gradient(ellipse 180px 125px at var(--mouse-x) var(--mouse-y), transparent 0, transparent 55px, black 56px),
+        radial-gradient(ellipse 145px 180px at calc(var(--mouse-x) - 48px) calc(var(--mouse-y) + 30px), transparent 0, transparent 55px, black 56px),
+        radial-gradient(ellipse 220px 145px at calc(var(--mouse-x) + 48px) calc(var(--mouse-y) - 30px), transparent 0, transparent 55px, black 56px);
+    mask-image:
+        radial-gradient(ellipse 180px 125px at var(--mouse-x) var(--mouse-y), transparent 0, transparent 55px, black 56px),
+        radial-gradient(ellipse 145px 180px at calc(var(--mouse-x) - 48px) calc(var(--mouse-y) + 30px), transparent 0, transparent 55px, black 56px),
+        radial-gradient(ellipse 220px 145px at calc(var(--mouse-x) + 48px) calc(var(--mouse-y) - 30px), transparent 0, transparent 55px, black 56px);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
 }
 
 .main-text {

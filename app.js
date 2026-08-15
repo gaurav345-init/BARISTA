@@ -27,6 +27,7 @@ musicBtn.addEventListener("click", () => {
 const card = document.querySelector('.hero');
 const secretcard = document.querySelector('.secret');
 const reveal  = document.querySelector('.reveal');
+const footerFront = document.querySelector('.footer.front');
 
 
 card.addEventListener("mousemove", (event) => {
@@ -42,6 +43,18 @@ card.addEventListener("mousemove", (event) => {
     reveal.style.setProperty("--mouse-y", `${y}px`);
     card.classList.add("mouse-active");
 
+});
+
+footerFront.addEventListener("pointermove", (event) => {
+    const rect = footerFront.getBoundingClientRect();
+
+    footerFront.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+    footerFront.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+    footerFront.classList.add("mouse-active");
+});
+
+footerFront.addEventListener("pointerleave", () => {
+    footerFront.classList.remove("mouse-active");
 });
 const menus = document.querySelectorAll('.options');
 const barbtn = document.querySelector('.barbtn');
@@ -96,7 +109,7 @@ const pageThree = document.querySelector(".page-three");
 const pageFour = document.querySelector(".page-four");
 const pageFive = document.querySelector(".page-five");
 const quiz = document.querySelector(".quiz");
-const footer = document.querySelector(".footer");
+const footer = document.querySelector(".footer-stack");
 
 function updatePageStack() {
     const viewport = window.innerHeight;
