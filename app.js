@@ -79,6 +79,9 @@ for (const menu of menus) {
 }
 
 
+function goToBar() {
+    window.location.href = "game.html";
+}
 
 
 card.addEventListener("click", (event) => {
