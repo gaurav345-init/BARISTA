@@ -15,11 +15,11 @@ music.volume = 0.8;
 musicBtn.addEventListener("click", () => {
     if (music.paused) {
         music.play();
-        musicIcon.src = "music.png";
+        musicIcon.src = "index.html-assets/music.png";
 
     } else {
         music.pause();
-        musicIcon.src = "muted.png";
+        musicIcon.src = "index.html-assets/muted.png";
 
     }
 });

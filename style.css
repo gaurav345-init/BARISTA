@@ -173,7 +173,7 @@ section {
 
 .page-two h2,.page-three h2,.page-four h2,.page-five h2 {
     margin: 0;
-    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-size: clamp(4rem, 6vw, 7rem);
     font-weight: 650;
 }
 
