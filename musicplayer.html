@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>After Hours — Listening Room</title>
+
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+        :root {
+            --paper: #f3eadc;
+            --line: rgba(243, 234, 220, 0.25);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            color: var(--paper);
+            font-family: "DM Sans", Arial, sans-serif;
+            background:transparent;
+        }
+
+        .player-shell {
+            width: min(1120px, 80vw);
+            min-height: min(680px, 86vh);
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            overflow: hidden;
+            border: 1px solid rgba(255, 244, 230, 0.18);
+            border-radius: 8px;
+            background: rgba(34, 19, 15, 0.46);
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(18px) saturate(0.85);
+        }
+
+        /* Left side */
+
+        .now-playing {
+            min-height: 570px;
+            padding: clamp(30px, 5vw, 64px);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: visible;
+            background: #fff;
+            color: #121212;
+            border-right: 1px solid rgba(0, 0, 0, 0.14);
+        }
+
+        .eyebrow,
+        .track-number,
+        .track-time {
+            margin: 0;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.17em;
+            text-transform: uppercase;
+            opacity: 0.72;
+        }
+
+        .record-stage {
+            position: relative;
+            width: min(390px, 34vw);
+            aspect-ratio: 1;
+            margin: auto 0;
+            overflow: visible;
+        }
+
+        .vinyl-container {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            cursor: pointer;
+        }
+
+        .vinyl-img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: contain;
+            filter: drop-shadow(12px 18px 18px rgba(0, 0, 0, 0.25));
+        }
+
+.record-block {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 0;
+    width: 80%;
+    aspect-ratio: 1;
+    transform: translateY(-50%);
+    overflow: hidden;
+    border: 1px solid #111;
+    box-shadow: 10px 12px 0 rgba(0, 0, 0, 0.1);
+}
+
+.record-block img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+        .track-meta h1 {
+            max-width: 12ch;
+            margin: 12px 0 8px;
+            color: #111;
+            font-family: "Space Grotesk", Arial, sans-serif;
+            font-size: clamp(30px, 3.6vw, 50px);
+            font-weight: 700;
+            line-height: 0.9;
+            letter-spacing: -0.07em;
+        }
+
+        .track-meta p:last-child {
+            margin: 0;
+            color: rgba(18, 18, 18, 0.66);
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .playlist {
+            padding: clamp(30px, 5vw, 64px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .playlist-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .playlist-header h2 {
+            margin: 0;
+            font: 400 28px/1 Georgia, "Times New Roman", serif;
+        }
+
+        .playlist-list {
+            padding: 8px 0;
+            margin: 0;
+            list-style: none;
+        }
+
+        .track {
+            width: 100%;
+            padding: 18px 0;
+            display: grid;
+            grid-template-columns: 26px 1fr auto;
+            gap: 10px;
+            align-items: center;
+            border: 0;
+            border-bottom: 1px solid var(--line);
+            background: transparent;
+            color: var(--paper);
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .track:hover,
+        .track:focus-visible,
+        .track.active {
+            color: #f6a46e;
+        }
+
+        .track.active .track-number {
+            font-size: 0;
+        }
+
+        .track.active .track-number::before {
+            content: "▶";
+            font-size: 10px;
+        }
+
+        .track-name {
+            font: 400 18px/1.1 Georgia, "Times New Roman", serif;
+        }
+
+        .transport {
+            margin-top: auto;
+            padding-top: 26px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .transport button {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(243, 234, 220, 0.42);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--paper);
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .transport button:hover,
+        .transport button:focus-visible {
+            border-color: #f6a46e;
+            color: #f6a46e;
+        }
+
+        #previousTrack { justify-self: end; }
+        #nextTrack { justify-self: start; }
+
+        #playPause {
+            width: 54px;
+            height: 54px;
+            border-color: #f6a46e;
+        }
+
+        @media (max-width: 740px) {
+            body {
+                overflow: auto;
+                padding: 20px 0;
+            }
+
+            .player-shell {
+                grid-template-columns: 1fr;
+            }
+
+            .now-playing {
+                min-height: 500px;
+                border-right: 0;
+                border-bottom: 1px solid var(--line);
+            }
+
+            .record-stage {
+                width: min(330px, 70vw);
+            }
+
+            .playlist {
+                min-height: 480px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="player-shell" id="playerShell">
+        <section class="now-playing">
+            <p class="eyebrow">The barista's late-night selection</p>
+
+            <div class="record-stage">
+                <div class="vinyl-container" id="vinylWrapper" title="Play or pause">
+                    <img
+                        src="vinyl.png"
+                        alt="Spinning vinyl record"
+                        class="vinyl-img"
+                        id="vinylImg"
+                    >
+                </div>
+                <div class="record-block" aria-hidden="true">
+                    <img src="/albumcovers/afterhours.jpg" alt="" id="albumCoverImg">
+                </div>
+
+            </div>
+
+            <div class="track-meta">
+                <p class="eyebrow">Now playing</p>
+                <h1 id="songTitle">After Hours</h1>
+                <p id="songArtist">The Weeknd · 6:11</p>
+            </div>
+        </section>
+
+        <section class="playlist" aria-label="Playlist">
+            <div class="playlist-header">
+                <h2>Up Next</h2>
+            </div>
+
+            <ul class="playlist-list">
+                <li>
+                    <button class="track active" type="button"
+                        data-audio="audioAfterHours"
+                        data-title="After Hours"
+                        data-artist="The Weeknd"
+                        data-time="3:42"
+                        data-cover="/albumcovers/afterhours.jpg">
+                        <span class="track-number">01</span>
+                        <span class="track-name">After Hours</span>
+                        <span class="track-time">6:11</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="track" type="button"
+                        data-audio="audioLoversRock"
+                        data-title="Lovers Rock"
+                        data-artist="TV Girl"
+                        data-time="4:08"
+                        data-cover="/albumcovers/loversrock.jpg">
+                        <span class="track-number">02</span>
+                        <span class="track-name">Lovers Rock</span>
+                        <span class="track-time">3:33</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="track" type="button"
+                        data-audio="audioLost"
+                        data-title="Lost"
+                        data-artist="Frank Ocean"
+                        data-time="3:54"
+                        data-cover="/albumcovers/lost.jpg">
+                        <span class="track-number">03</span>
+                        <span class="track-name">Lost</span>
+                        <span class="track-time">3:54</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="track" type="button"
+                        data-audio="audioPurpleRain"
+                        data-title="Purple Rain"
+                        data-artist="Prince"
+                        data-time="8:41"
+                        data-cover="/albumcovers/purplerain.jpg">
+                        <span class="track-number">04</span>
+                        <span class="track-name">Purple Rain</span>
+                        <span class="track-time">8:41</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="track" type="button"
+                        data-audio="audioInDreams"
+                        data-title="In Dreams"
+                        data-artist="Roy Orbison"
+                        data-time="2:50"
+                        data-cover="/albumcovers/indreams.jpg">
+                        <span class="track-number">05</span>
+                        <span class="track-name">In Dreams</span>
+                        <span class="track-time">2:50</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="track" type="button"
+                        data-audio="audioWishYouWereHere"
+                        data-title="Wish You Were Here"
+                        data-artist="Pink Floyd"
+                        data-time="5:38"
+                        data-cover="/albumcovers/wishyouwerehere.jpg">
+                        <span class="track-number">06</span>
+                        <span class="track-name">Wish You Were Here</span>
+                        <span class="track-time">5:38</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="track" type="button"
+                        data-audio="audioLilacWine"
+                        data-title="Lilac Wine"
+                        data-artist="Jeff Buckley"
+                        data-time="4:32"
+                        data-cover="/albumcovers/lilacwine.jpg">
+                        <span class="track-number">07</span>
+                        <span class="track-name">Lilac Wine</span>
+                        <span class="track-time">4:32</span>
+                    </button>
+                </li>
+            </ul>
+
+            <div class="transport">
+                <button id="previousTrack" type="button" aria-label="Previous track">←</button>
+                <button id="playPause" type="button" aria-label="Play">▶</button>
+                <button id="nextTrack" type="button" aria-label="Next track">→</button>
+            </div>
+        </section>
+    </main>
+
+    <audio id="audioAfterHours" src="/songs/afterhours.mp3" preload="metadata"></audio>
+    <audio id="audioLoversRock" src="/songs/loversrock.mp3" preload="metadata"></audio>
+    <audio id="audioLost" src="/songs/lost.mp3" preload="metadata"></audio>
+    <audio id="audioPurpleRain" src="/songs/PurpleRain.mp3" preload="metadata"></audio>
+    <audio id="audioInDreams" src="/songs/InDreams.mp3" preload="metadata"></audio>
+    <audio id="audioWishYouWereHere" src="/songs/wishyouwerehere.mp3" preload="metadata"></audio>
+    <audio id="audioLilacWine" src="/songs/lilacwine.mp3" preload="metadata"></audio>
+
+
+
+    <script>
+        const playerShell = document.getElementById("playerShell");
+        const vinylWrapper = document.getElementById("vinylWrapper");
+        const vinylImg = document.getElementById("vinylImg");
+        const playPause = document.getElementById("playPause");
+        const previousTrack = document.getElementById("previousTrack");
+        const nextTrack = document.getElementById("nextTrack");
+        const songTitle = document.getElementById("songTitle");
+        const songArtist = document.getElementById("songArtist");
+        const tracks = [...document.querySelectorAll(".track")];
+
+        const vinylAnimationSource = vinylImg.src;
+        let activeTrack = 0;
+        let activeAudio = document.getElementById("audioAfterHours");
+
+        function freezeVinyl() {
+            if (!vinylImg.complete || vinylImg.naturalWidth === 0) return;
+
+            const canvas = document.createElement("canvas");
+            canvas.width = vinylImg.naturalWidth;
+            canvas.height = vinylImg.naturalHeight;
+
+            const context = canvas.getContext("2d");
+            context.drawImage(vinylImg, 0, 0);
+
+            vinylImg.src = canvas.toDataURL("image/png");
+        }
+
+        const albumCoverImg = document.getElementById("albumCoverImg");
+
+
+        function resumeVinyl() {
+            if (vinylImg.src !== vinylAnimationSource) {
+                vinylImg.src = vinylAnimationSource;
+            }
+        }
+
+        function updatePlayButton() {
+            const playing = !activeAudio.paused;
+
+            playPause.textContent = playing ? "❚❚" : "▶";
+            playPause.setAttribute("aria-label", playing ? "Pause" : "Play");
+        }
+
+        function playCurrentTrack() {
+            activeAudio.play()
+                .then(() => {
+                    resumeVinyl();
+                    updatePlayButton();
+                })
+                .catch((error) => {
+                    console.error("Could not play audio:", error);
+                });
+        }
+
+        function pauseCurrentTrack() {
+            activeAudio.pause();
+            freezeVinyl();
+            updatePlayButton();
+        }
+
+        function togglePlayback() {
+            if (activeAudio.paused) {
+                playCurrentTrack();
+            } else {
+                pauseCurrentTrack();
+            }
+        }
+
+        function selectTrack(index, shouldPlay = true) {
+            activeTrack = (index + tracks.length) % tracks.length;
+
+            const track = tracks[activeTrack];
+            const newAudio = document.getElementById(track.dataset.audio);
+
+            if (activeAudio !== newAudio) {
+                activeAudio.pause();
+                activeAudio.currentTime = 0;
+                activeAudio = newAudio;
+            }
+
+            tracks.forEach((item) => {
+                item.classList.toggle("active", item === track);
+            });
+
+            songTitle.textContent = track.dataset.title;
+            songArtist.textContent =
+                `${track.dataset.artist} · ${track.dataset.time}`;
+            albumCoverImg.src = track.dataset.cover;
+
+
+            activeAudio.currentTime = 0;
+
+            if (shouldPlay) {
+                playCurrentTrack();
+            } else {
+                freezeVinyl();
+                updatePlayButton();
+            }
+        }
+
+        vinylWrapper.addEventListener("click", togglePlayback);
+        playPause.addEventListener("click", togglePlayback);
+
+        previousTrack.addEventListener("click", () => {
+            selectTrack(activeTrack - 1);
+        });
+
+        nextTrack.addEventListener("click", () => {
+            selectTrack(activeTrack + 1);
+        });
+
+        tracks.forEach((track, index) => {
+            track.addEventListener("click", () => {
+                selectTrack(index);
+            });
+        });
+
+        document.querySelectorAll("audio").forEach((audio) => {
+          audio.volume = 0.3; 
+        });
+
+        document.querySelectorAll("audio").forEach((audio) => {
+            audio.addEventListener("pause", () => {
+                if (audio === activeAudio && audio.currentTime > 0) {
+                    freezeVinyl();
+                    updatePlayButton();
+                }
+            });
+
+            audio.addEventListener("play", () => {
+                if (audio === activeAudio) {
+                    resumeVinyl();
+                    updatePlayButton();
+                }
+            });
+
+            audio.addEventListener("ended", () => {
+                if (audio === activeAudio) {
+                    selectTrack(activeTrack + 1);
+                }
+            });
+        });
+
+        freezeVinyl();
+        updatePlayButton();
+
+    </script>
+</body>
+</html>
