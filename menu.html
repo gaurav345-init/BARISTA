@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Book</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #101010;
+        }
+
+        html.embedded-book,
+        html.embedded-book body {
+            background: transparent;
+        }
+
+        .recipe-book-container {
+            position: fixed;
+            inset: 0;
+
+            width: 100vw;
+            height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            backdrop-filter: blur(10px);
+        }
+
+        html.embedded-book .recipe-book-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backdrop-filter: none;
+        }
+
+        html.embedded-book .recipe-book {
+            width: 100%;
+            height: 100%;
+        }
+
+        .recipe-book {
+            position: relative;
+
+            width: min(55vh, 75vw);
+            height: min(80vh, 90vh);
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            background: #f8f5ef;
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38), inset 12px 0 22px rgba(68, 42, 24, 0.06);
+        }
+
+        .page {
+            position: absolute;
+            inset: 0;
+
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+            display: none;
+            box-shadow: inset 14px 0 18px rgba(75, 48, 27, 0.045);
+        }
+
+        .page.is-active {
+            display: flex;
+        }
+
+        .page:not(.is-active) {
+            display: none;
+        }
+
+        .page::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 2.8%;
+            width: 1px;
+            background: rgba(91, 57, 31, 0.12);
+            pointer-events: none;
+        }
+
+
+        /* =========================
+           COVER
+        ========================= */
+
+        .cover {
+            padding: 8%;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+
+            background-color: #7b1e1e;
+        }
+
+        .cover h1,
+        .cover h2,
+        .cover p {
+            margin: 0;
+            line-height: 0.85;
+        }
+
+        .cover .line {
+            display: flex;
+            align-items: baseline;
+        }
+
+        .damn,
+        .coffee {
+            font-size: clamp(44px, 8vh, 82px);
+            font-weight: 800;
+            color: #22130c;
+        }
+
+        .fine {
+            margin-left: 1.2vh;
+            font-size: clamp(23px, 4vh, 42px);
+            font-weight: 500;
+            color: #ede0ce;
+        }
+
+        .cup-of {
+            font-size: clamp(23px, 4vh, 42px);
+            font-weight: 500;
+            color: #ede0ce;
+            margin-right: 5px;
+        }
+
+        .coffee {
+            margin-left: 1.2vh;
+        }
+
+        .subtitle {
+            margin-top: auto !important;
+
+            font-size: clamp(10px, 1.6vh, 16px);
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: #22130c;
+        }
+
+        .subtitle span {
+            color: #ede0ce;
+        }
+
+
+        /* =========================
+           CONTENTS
+        ========================= */
+
+        .contents {
+            padding: 0 10%;
+
+            background: #f8f5ef;
+            color: #22130c;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contents-title {
+            margin: 24% 0 18%;
+
+            text-align: center;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(25px, 4vh, 42px);
+            font-weight: 400;
+            letter-spacing: 0;
+        }
+
+        .contents-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2.8vh;
+        }
+
+        .contents-item {
+            display: flex;
+            align-items: baseline;
+            width: 100%;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(12px, 1.6vh, 17px);
+            letter-spacing: 0;
+        }
+
+        .contents-name {
+            white-space: nowrap;
+        }
+
+        .contents-dots {
+            flex: 1;
+
+            margin: 0 10px;
+
+            border-bottom: 1px dotted #22130c;
+
+            transform: translateY(-3px);
+        }
+
+        .contents-number {
+            min-width: 20px;
+            text-align: right;
+        }
+
+
+        /* =========================
+           INTRODUCTION
+        ========================= */
+
+        .introduction {
+            padding: 7% 10% 5%;
+
+            background: #f8f5ef;
+            color: #22130c;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .intro-header {
+            position: relative;
+        }
+
+        .intro-number {
+            display: block;
+
+            margin-bottom: 1.3vh;
+
+            font-family: Arial, sans-serif;
+            font-size: clamp(9px, 1.2vh, 13px);
+            font-weight: 600;
+            letter-spacing: 0.15em;
+
+            color: #7b1e1e;
+        }
+
+        .intro-header h1 {
+            margin: 0;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(28px, 4.5vh, 46px);
+            font-weight: 400;
+            line-height: 0.9;
+            letter-spacing: -0.025em;
+        }
+
+        .intro-header p {
+            max-width: 75%;
+
+            margin: 2.2vh 0 0;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(11px, 1.6vh, 16px);
+            font-style: italic;
+            line-height: 1.3;
+
+            color: #7b1e1e;
+        }
+
+        .intro-rule {
+            width: 100%;
+            height: 1px;
+
+            margin: 3vh 0 3vh;
+
+            background: #cfc7bb;
+        }
+
+        .intro-story {
+            display: flex;
+            flex-direction: column;
+
+            gap: 2.5vh;
+
+            max-width: 92%;
+        }
+
+        .intro-story p,
+        .intro-ending p {
+            margin: 0;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(12px, 1.65vh, 17px);
+            line-height: 1.5;
+        }
+
+        .intro-ending {
+            max-width: 90%;
+            margin-top: 3vh;
+        }
+
+        .intro-footer {
+            margin-top: auto;
+
+            padding-top: 2vh;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border-top: 1px solid #cfc7bb;
+
+            font-family: Arial, sans-serif;
+            font-size: clamp(7px, 0.9vh, 10px);
+            letter-spacing: 0.12em;
+
+            color: #7b1e1e;
+        }
+
+
+        /* =========================
+           RECIPE PAGES
+        ========================= */
+
+        .recipe-page {
+            padding: 7% 10% 5%;
+
+            background: #f8f5ef;
+            color: #22130c;
+
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        /* HEADER */
+
+        .recipe-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+
+        .recipe-number {
+            margin-top: 0.5vh;
+
+            font-family: Arial, sans-serif;
+            font-size: clamp(9px, 1.2vh, 13px);
+            font-weight: 600;
+            letter-spacing: 0.15em;
+
+            color: #7b1e1e;
+        }
+
+        .recipe-header > div:last-child {
+            width: 80%;
+        }
+
+        .recipe-header h1 {
+            margin: 0;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(23px, 3.6vh, 37px);
+            font-weight: 400;
+            line-height: 1;
+            letter-spacing: -0.015em;
+        }
+
+        .recipe-header p {
+            margin: 1.8vh 0 0;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(10px, 1.45vh, 15px);
+            font-style: italic;
+            line-height: 1.3;
+
+            color: #7b1e1e;
+        }
+
+
+        /* ILLUSTRATION */
+
+        .recipe-image-space {
+            width: 100%;
+            height: 27vh;
+
+            margin: 2.4vh 0 2vh;
+
+            border-top: 1px solid #cfc7bb;
+            border-bottom: 1px solid #cfc7bb;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .recipe-image-space img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+            filter: contrast(1.05) sepia(0.08);
+        }
+
+
+        /* RECIPE INFO */
+
+        .recipe-info {
+            display: flex;
+            flex-direction: column;
+
+            gap: 1.8vh;
+        }
+
+        .recipe-info p {
+            margin: 0;
+
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(11px, 1.5vh, 15px);
+            line-height: 1.45;
+        }
+
+        .recipe-label {
+            display: block;
+
+            margin-bottom: 0.5vh;
+
+            font-family: Arial, sans-serif;
+            font-size: clamp(7px, 0.9vh, 10px);
+            font-weight: 600;
+            letter-spacing: 0.14em;
+
+            color: #7b1e1e;
+        }
+
+
+        /* SPECS */
+
+        .recipe-specs {
+            display: flex;
+            gap: 3vh;
+
+            margin-top: 1vh;
+        }
+
+        .recipe-spec {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .recipe-spec strong {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(13px, 1.8vh, 18px);
+            font-weight: 400;
+        }
+
+        .recipe-spec span {
+            margin-top: 0.3vh;
+
+            font-family: Arial, sans-serif;
+            font-size: clamp(7px, 0.85vh, 10px);
+            letter-spacing: 0.1em;
+
+            color: #7b1e1e;
+        }
+
+
+        /* FOOTER */
+
+        .recipe-footer {
+            margin-top: auto;
+
+            padding-top: 1.8vh;
+
+            display: flex;
+            justify-content: space-between;
+
+            border-top: 1px solid #cfc7bb;
+
+            font-family: Arial, sans-serif;
+            font-size: clamp(7px, 0.9vh, 10px);
+            letter-spacing: 0.12em;
+
+            color: #7b1e1e;
+        }
+
+        .book-controls {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .book-controls button {
+            position: fixed;
+            top: 50%;
+            width: 44px;
+            height: 64px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: #e9dfd0;
+            font: 300 42px/1 Georgia, "Times New Roman", serif;
+            cursor: pointer;
+            pointer-events: auto;
+            transition: color 160ms ease, transform 160ms ease;
+        }
+
+        #previous-page {
+            left: max(14px, calc(50% - min(27.5vh, 37.5vw) - 58px));
+            transform: translateY(-50%);
+        }
+
+        #next-page {
+            right: max(14px, calc(50% - min(27.5vh, 37.5vw) - 58px));
+            transform: translateY(-50%);
+        }
+
+        .book-controls button:hover,
+        .book-controls button:focus-visible {
+            color: #b94a43;
+        }
+
+        #previous-page:hover,
+        #previous-page:focus-visible {
+            transform: translate(-4px, -50%);
+        }
+
+        #next-page:hover,
+        #next-page:focus-visible {
+            transform: translate(4px, -50%);
+        }
+
+        .book-controls button:disabled {
+            opacity: 0.22;
+            cursor: default;
+        }
+
+        @media (max-width: 600px) {
+            .recipe-book { width: 90vw; height: 82vh; }
+            .recipe-image-space { height: 24vh; }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <div class="recipe-book-container">
+
+        <div class="recipe-book">
+
+
+            <div class="page cover">
+
+                <div class="line">
+                    <h1 class="damn">DAMN</h1>
+                    <h2 class="fine">FINE</h2>
+                </div>
+
+                <div class="line">
+                    <h2 class="cup-of">CUP OF</h2>
+                    <h1 class="coffee">COFFEE</h1>
+                </div>
+
+                <p class="subtitle">
+                    SERVED HOT, BLACK & <span>STRONG</span>
+                </p>
+
+            </div>
+
+
+
+            <div class="page contents">
+
+                <h1 class="contents-title">
+                    Contents
+                </h1>
+
+                <div class="contents-list">
+
+                    <div class="contents-item">
+
+                        <span class="contents-name">
+                            Introduction to coffee
+                        </span>
+
+                        <span class="contents-dots"></span>
+
+                        <span class="contents-number">
+                            03
+                        </span>
+
+                    </div>
+
+
+                    <div class="contents-item">
+
+                        <span class="contents-name">
+                            Espresso
+                        </span>
+
+                        <span class="contents-dots"></span>
+
+                        <span class="contents-number">
+                            05
+                        </span>
+
+                    </div>
+
+
+                    <div class="contents-item">
+
+                        <span class="contents-name">
+                            Latte
+                        </span>
+
+                        <span class="contents-dots"></span>
+
+                        <span class="contents-number">
+                            06
+                        </span>
+
+                    </div>
+
+
+                    <div class="contents-item">
+
+                        <span class="contents-name">
+                            Caramel Macchiato
+                        </span>
+
+                        <span class="contents-dots"></span>
+
+                        <span class="contents-number">
+                            07
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="page introduction">
+
+                <div class="intro-header">
+
+                    <span class="intro-number">
+                        01
+                    </span>
+
+                    <h1>
+                        THE BEGINNING<br>
+                        OF COFFEE
+                    </h1>
+
+                    <p>
+                        Before espresso machines, there was apparently
+                        a very energetic herd of goats.
+                    </p>
+
+                </div>
+
+
+                <div class="intro-rule"></div>
+
+
+                <div class="intro-story">
+
+                    <p>
+                        Legend has it that, somewhere in Ethiopia, a goat
+                        herder named Kaldi noticed his goats behaving
+                        strangely. They had been eating the bright red
+                        cherries of a certain tree, and soon the animals
+                        were bouncing around with enough energy to make
+                        their shepherd suspicious.
+                    </p>
+
+
+                    <p>
+                        Kaldi tried the cherries himself. The story is
+                        probably more legend than historical record, but
+                        coffee really does trace its origins to Ethiopia.
+                        Those little red fruits would eventually travel
+                        far beyond the hills where the story began.
+                    </p>
+
+                </div>
+
+
+                <div class="intro-ending">
+
+                    <p>
+                        And those things we call coffee beans?
+                        They're actually seeds, hiding inside the fruit.
+                    </p>
+
+                </div>
+
+
+                <div class="intro-footer">
+
+                    <span>
+                        COFFEE / A SHORT HISTORY
+                    </span>
+
+                    <span>
+                        03
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="page introduction">
+
+                <div class="intro-header">
+
+                    <span class="intro-number">
+                        02
+                    </span>
+
+                    <h1>
+                        FROM CHERRY<br>
+                        TO CUP
+                    </h1>
+
+                    <p>
+                        The little fruit had a considerably bigger
+                        journey ahead of it.
+                    </p>
+
+                </div>
+
+
+                <div class="intro-rule"></div>
+
+
+                <div class="intro-story">
+
+                    <p>
+                        From Ethiopia, coffee travelled across the Red
+                        Sea to Yemen, where people began cultivating
+                        the plant and turning its seeds into a drink.
+                        By the 15th century, coffee was being brewed
+                        regularly in Yemen.
+                    </p>
+
+
+                    <p>
+                        From there it spread through the Middle East,
+                        then into Europe and eventually much of the
+                        world. Coffeehouses became places to meet,
+                        talk, trade ideas, argue about politics, and
+                        occasionally remember that the coffee was
+                        getting cold.
+                    </p>
+
+                </div>
+
+
+                <div class="intro-ending">
+
+                    <p>
+                        What started as a strange little fruit had
+                        become a ritual. The methods would keep
+                        changing, but the reason for making a cup
+                        remained remarkably simple.
+                    </p>
+
+                </div>
+
+
+                <div class="intro-footer">
+
+                    <span>
+                        COFFEE / A SHORT HISTORY
+                    </span>
+
+                    <span>
+                        04
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="page recipe-page">
+
+                <div class="recipe-header">
+
+                    <div class="recipe-number">
+                        03
+                    </div>
+
+                    <div>
+
+                        <h1>
+                            ESPRESSO
+                        </h1>
+
+                        <p>
+                            Small cup. Short time. Absolutely no room
+                            for nonsense.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recipe-image-space">
+                    <img src="menu.html-assets/espressohanddrawn.jpg" alt="Hand-drawn espresso cup on a saucer">
+                </div>
+
+
+                <div class="recipe-info">
+
+                    <p>
+
+                        <span class="recipe-label">
+                            THE METHOD
+                        </span>
+
+                        Dose freshly ground coffee into a warm, dry portafilter and tamp it level with a steady hand. Lock it in, start the shot straight away, and let it run for roughly 25–30 seconds; the stream should settle into a slow, honey-coloured ribbon before you stop it. Drink it while the crema is still intact, preferably before the conversation gets too serious.
+
+                    </p>
+
+
+                    <div class="recipe-specs">
+
+                        <div class="recipe-spec">
+
+                            <strong>
+                                25–30s
+                            </strong>
+
+                            <span>
+                                EXTRACTION
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recipe-footer">
+
+                    <span>
+                        DAMN FINE CUP OF COFFEE
+                    </span>
+
+                    <span>
+                        05
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="page recipe-page">
+
+                <div class="recipe-header">
+
+                    <div class="recipe-number">
+                        04
+                    </div>
+
+                    <div>
+
+                        <h1>
+                            LATTE
+                        </h1>
+
+                        <p>
+                            Espresso, milk, and the art of getting
+                            the texture right.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recipe-image-space">
+                    <img src="menu.html-assets/lattehanddrawn.jpg" alt="Hand-drawn latte with leaf art">
+                </div>
+
+
+                <div class="recipe-info">
+
+                    <p>
+
+                        <span class="recipe-label">
+                            THE METHOD
+                        </span>
+
+                        Pull a fresh espresso into the cup, then steam cold milk until it reaches 55–65°C and has the sheen of wet paint rather than a mound of stiff foam. Give the pitcher a gentle swirl to unite the milk, and pour it in a calm, close stream so the coffee and milk become one soft, warm drink; a little leaf on the surface is lovely, but not compulsory.
+
+                    </p>
+
+
+                    <div class="recipe-specs">
+
+                        <div class="recipe-spec">
+
+                            <strong>
+                                55–65°C
+                            </strong>
+
+                            <span>
+                                MILK TEMP.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recipe-footer">
+
+                    <span>
+                        DAMN FINE CUP OF COFFEE
+                    </span>
+
+                    <span>
+                        06
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="page recipe-page">
+
+                <div class="recipe-header">
+
+                    <div class="recipe-number">
+                        05
+                    </div>
+
+                    <div>
+
+                        <h1>
+                            CARAMEL<br>
+                            MACCHIATO
+                        </h1>
+
+                        <p>
+                            Espresso, steamed milk, and 15mL of caramel.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recipe-image-space">
+                    <img src="menu.html-assets/macchiatohandrawn.png" alt="Hand-drawn caramel macchiato in a glass">
+                </div>
+
+
+                <div class="recipe-info">
+
+                    <p>
+
+                        <span class="recipe-label">
+                            THE METHOD
+                        </span>
+
+                        Pour 15mL of caramel into a clear glass and add the warm milk, steamed to 55–65°C until it is silky with a small cap of foam. Float a fresh espresso over the milk so the darker band remains visible, then trail a little more caramel across the top; it should feel like a treat made slowly, not a chemistry experiment assembled in numbered parts.
+
+                    </p>
+
+
+                    <div class="recipe-specs">
+
+                        <div class="recipe-spec">
+
+                            <strong>
+                                55–65°C
+                            </strong>
+
+                            <span>
+                                MILK TEMP.
+                            </span>
+
+                        </div>
+
+
+                        <div class="recipe-spec">
+
+                            <strong>
+                                15mL
+                            </strong>
+
+                            <span>
+                                CARAMEL
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="recipe-footer">
+
+                    <span>
+                        DAMN FINE CUP OF COFFEE
+                    </span>
+
+                    <span>
+                        07
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+        <nav class="book-controls" aria-label="Recipe book navigation">
+            <button type="button" id="previous-page" aria-label="Previous page">&#8592;</button>
+            <button type="button" id="next-page" aria-label="Next page">&#8594;</button>
+        </nav>
+
+    </div>
+
+    <script>
+        if (new URLSearchParams(window.location.search).has('embedded')) {
+            document.documentElement.classList.add('embedded-book');
+        }
+
+        const pages = Array.from(document.querySelectorAll('.page'));
+        const previous = document.querySelector('#previous-page');
+        const next = document.querySelector('#next-page');
+        let currentPage = 0;
+
+        function showPage(index) {
+            currentPage = Math.max(0, Math.min(index, pages.length - 1));
+            pages.forEach((page, pageIndex) => {
+                page.classList.toggle('is-active', pageIndex === currentPage);
+            });
+            previous.disabled = currentPage === 0;
+            next.disabled = currentPage === pages.length - 1;
+        }
+
+        previous.addEventListener('click', () => showPage(currentPage - 1));
+        next.addEventListener('click', () => showPage(currentPage + 1));
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'ArrowLeft') showPage(currentPage - 1);
+            if (event.key === 'ArrowRight') showPage(currentPage + 1);
+        });
+
+        showPage(0);
+    </script>
+
+</body>
+</html>
